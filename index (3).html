@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Насколько мы похожи</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --violet:#b06bff; --violet-bright:#c9a0ff; --violet-deep:#6a2db0;
+    --yellow:#ffe14d; --yellow-bright:#fff3a0;
+    --ink:#f3eefb; --muted:rgba(243,238,251,0.6);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;}
+  html,body{height:100%;}
+  body{
+    font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:var(--ink);min-height:100dvh;display:flex;align-items:center;justify-content:center;
+    padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+    overflow:hidden;position:relative;
+    background:
+      radial-gradient(740px 560px at 16% 2%, rgba(176,107,255,0.28), transparent 60%),
+      radial-gradient(760px 640px at 88% 98%, rgba(106,45,176,0.30), transparent 60%),
+      radial-gradient(520px 460px at 62% 46%, rgba(255,225,77,0.10), transparent 70%),
+      linear-gradient(160deg,#0a0416 0%,#160a2e 52%,#0e0622 100%);
+  }
+  .orb{position:fixed;border-radius:50%;filter:blur(100px);z-index:0;pointer-events:none;animation:drift 20s ease-in-out infinite;}
+  .orb.a{width:380px;height:380px;background:rgba(176,107,255,0.26);top:-120px;left:-90px;}
+  .orb.b{width:360px;height:360px;background:rgba(106,45,176,0.30);bottom:-120px;right:-80px;animation-delay:-7s;}
+  .orb.c{width:240px;height:240px;background:rgba(255,225,77,0.16);top:44%;left:64%;animation-delay:-4s;}
+  @keyframes drift{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(28px,-22px) scale(1.12);}}
+  #fx{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+  .particle{position:absolute;bottom:-40px;opacity:0;animation:floatUp linear forwards;will-change:transform,opacity;}
+  @keyframes floatUp{0%{transform:translateY(0) scale(.5) rotate(0);opacity:0;}14%{opacity:.85;}86%{opacity:.4;}100%{transform:translateY(-114vh) scale(1.05) rotate(35deg);opacity:0;}}
+  .card{
+    position:relative;z-index:3;width:100%;max-width:460px;
+    background:linear-gradient(160deg,rgba(30,14,56,0.62),rgba(14,7,30,0.55));
+    backdrop-filter:blur(34px) saturate(140%);-webkit-backdrop-filter:blur(34px) saturate(140%);
+    border-radius:30px;padding:44px 32px 40px;text-align:center;
+    box-shadow:0 40px 100px rgba(0,0,0,0.72),0 0 60px rgba(176,107,255,0.14),inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .card::before{content:"";position:absolute;inset:0;border-radius:30px;padding:1.5px;
+    background:linear-gradient(135deg,rgba(255,225,77,0.7),rgba(176,107,255,0.55) 50%,rgba(106,45,176,0.6));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;}
+  .progress-wrap{display:none;margin-bottom:28px;}
+  .progress-label{font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--yellow);margin-bottom:12px;}
+  .progress-track{height:6px;border-radius:20px;background:rgba(255,255,255,0.08);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,0.6);}
+  .progress-fill{height:100%;width:0%;border-radius:20px;background:linear-gradient(90deg,#b06bff,#c9a0ff,#ffe14d);box-shadow:0 0 16px rgba(255,225,77,0.8);transition:width .5s cubic-bezier(.2,.8,.2,1);}
+  .screen{animation:appear .55s cubic-bezier(.2,.8,.2,1);}
+  .screen.leaving{animation:leave .35s ease forwards;}
+  @keyframes appear{from{opacity:0;transform:translateY(26px) scale(.98);}to{opacity:1;transform:translateY(0) scale(1);}}
+  @keyframes leave{from{opacity:1;transform:translateY(0) scale(1);}to{opacity:0;transform:translateY(-22px) scale(.97);}}
+  .crest{font-size:32px;display:block;margin-bottom:14px;color:var(--yellow);filter:drop-shadow(0 0 16px rgba(255,225,77,0.7));animation:beat 2.6s ease-in-out infinite;}
+  @keyframes beat{0%,100%{transform:scale(1);opacity:.9;}50%{transform:scale(1.12);opacity:1;}}
+  .eyebrow{font-size:11px;font-weight:600;letter-spacing:4.5px;text-transform:uppercase;color:var(--yellow);margin-bottom:14px;}
+  h1{font-family:'Playfair Display',serif;font-weight:600;font-size:36px;line-height:1.14;margin-bottom:4px;letter-spacing:.3px;
+    background:linear-gradient(180deg,#ffffff 0%,#fff3a0 48%,#ffe14d 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 22px rgba(255,225,77,0.32));}
+  .divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 24px;color:var(--violet);}
+  .divider span{height:1px;width:58px;}
+  .divider span:first-child{background:linear-gradient(90deg,transparent,var(--violet));}
+  .divider span:last-child{background:linear-gradient(90deg,var(--violet),transparent);}
+  .divider i{font-style:normal;font-size:12px;filter:drop-shadow(0 0 8px rgba(176,107,255,0.7));}
+  .question{font-family:'Playfair Display',serif;font-weight:500;font-size:26px;line-height:1.35;margin-bottom:18px;min-height:64px;
+    display:flex;align-items:center;justify-content:center;color:var(--ink);text-shadow:0 2px 16px rgba(0,0,0,0.5);}
+  p.intro{font-size:15px;line-height:1.8;margin-bottom:26px;color:var(--muted);font-weight:400;}
+  .keys{display:flex;flex-direction:column;gap:13px;position:relative;}
+  .btn{font-family:'Manrope',sans-serif;font-size:15.5px;font-weight:600;letter-spacing:.2px;color:var(--ink);
+    border:1px solid rgba(176,107,255,0.30);cursor:pointer;padding:17px 20px;border-radius:16px;position:relative;
+    background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));
+    backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);
+    box-shadow:0 8px 22px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.08);
+    transition:transform .16s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease;}
+  .btn:hover{background:linear-gradient(180deg,rgba(255,255,255,0.10),rgba(255,255,255,0.03));border-color:rgba(255,225,77,0.6);box-shadow:0 8px 26px rgba(0,0,0,0.5),0 0 22px rgba(255,225,77,0.4),inset 0 1px 0 rgba(255,255,255,0.1);}
+  .btn:active{transform:scale(.975);}
+  .btn.chosen{animation:chosen .4s ease;}
+  @keyframes chosen{0%{transform:scale(1);}40%{transform:scale(1.045);box-shadow:0 0 34px rgba(255,225,77,0.85),0 8px 26px rgba(0,0,0,0.5);}100%{transform:scale(1);}}
+  .btn-yes,.btn-primary{color:#fff;font-weight:700;
+    background:linear-gradient(180deg,rgba(176,107,255,0.45),rgba(106,45,176,0.42));
+    border:1px solid rgba(201,160,255,0.8);
+    box-shadow:0 8px 28px rgba(106,45,176,0.5),0 0 24px rgba(176,107,255,0.6),inset 0 1px 0 rgba(255,255,255,0.25);}
+  .btn-yes:hover,.btn-primary:hover{box-shadow:0 8px 32px rgba(106,45,176,0.6),0 0 34px rgba(255,225,77,0.55),inset 0 1px 0 rgba(255,255,255,0.25);}
+  .btn-no{color:rgba(243,238,251,0.42);background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.10);box-shadow:0 6px 14px rgba(0,0,0,0.4);}
+  .btn-no.runaway{position:fixed;margin:0;width:auto;min-width:120px;z-index:60;transition:left .4s cubic-bezier(.2,.9,.3,1),top .4s cubic-bezier(.2,.9,.3,1),transform .4s ease;}
+  .text-input{width:100%;font-family:'Manrope';font-size:16px;color:var(--ink);text-align:center;
+    background:rgba(255,255,255,0.05);border:1px solid rgba(176,107,255,0.35);border-radius:16px;padding:16px 18px;outline:none;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);margin-bottom:13px;}
+  .text-input::placeholder{color:rgba(243,238,251,0.4);}
+  .text-input:focus{border-color:rgba(255,225,77,0.6);box-shadow:0 0 18px rgba(255,225,77,0.25),inset 0 1px 0 rgba(255,255,255,0.08);}
+  .reaction{font-family:'Playfair Display',serif;font-weight:600;font-size:28px;line-height:1.35;min-height:150px;
+    display:flex;align-items:center;justify-content:center;text-align:center;padding:18px 4px;
+    background:linear-gradient(180deg,#ffffff,#ffe14d);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 18px rgba(255,225,77,0.45));}
+  .btn-tg{display:block;text-decoration:none;text-align:center;margin-top:8px;
+    font-family:'Manrope';font-size:17px;font-weight:700;color:#1a0b2e;padding:22px 24px;border-radius:18px;
+    background:linear-gradient(180deg,#ffe76b,#ffd11f);
+    border:1px solid rgba(255,243,160,0.9);
+    box-shadow:0 10px 34px rgba(0,0,0,0.5),0 0 26px rgba(255,225,77,0.7),inset 0 1px 0 rgba(255,255,255,0.4);
+    animation:tgGlow 2.4s ease-in-out infinite;}
+  .btn-tg:active{transform:scale(.985);}
+  @keyframes tgGlow{0%,100%{box-shadow:0 10px 34px rgba(0,0,0,0.5),0 0 18px rgba(255,225,77,0.5),inset 0 1px 0 rgba(255,255,255,0.4);}
+    50%{box-shadow:0 10px 42px rgba(0,0,0,0.5),0 0 44px rgba(255,225,77,0.95),0 0 60px rgba(176,107,255,0.55),inset 0 1px 0 rgba(255,255,255,0.4);}}
+  .ring-wrap{position:relative;width:160px;height:160px;margin:0 auto 10px;}
+  .ring-wrap svg{transform:rotate(-90deg);width:160px;height:160px;}
+  .ring-bg{fill:none;stroke:rgba(255,255,255,0.10);stroke-width:11;}
+  .ring-fg{fill:none;stroke:url(#grad);stroke-width:11;stroke-linecap:round;filter:drop-shadow(0 0 10px rgba(255,225,77,0.85));}
+  .ring-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:'Playfair Display',serif;font-size:40px;font-weight:700;
+    background:linear-gradient(180deg,#ffffff,#ffe14d);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .cert{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease;}
+  .cert.show{opacity:1;transform:translateY(0);}
+  .match-line{font-size:13px;letter-spacing:1px;color:var(--muted);margin:2px 0 18px;}
+  .cert-names{font-family:'Playfair Display',serif;font-size:25px;margin-bottom:6px;
+    background:linear-gradient(180deg,#fff,#ffe14d);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .cert-date{font-size:11.5px;color:var(--muted);margin-bottom:20px;}
+  #burst{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden;}
+  .confetti{position:fixed;width:9px;height:9px;border-radius:2px;opacity:0;transform:translate(-50%,-50%);animation:conf 1.5s ease-out forwards;box-shadow:0 0 12px currentColor;}
+  @keyframes conf{0%{opacity:1;transform:translate(-50%,-50%) scale(.4) rotate(0);}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(1) rotate(240deg);}}
+  .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(140px);
+    background:rgba(14,7,30,0.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    color:var(--ink);font-weight:500;padding:14px 22px;border-radius:16px;z-index:100;font-size:14px;max-width:88vw;
+    border:1px solid rgba(255,225,77,0.5);box-shadow:0 0 26px rgba(255,225,77,0.35);transition:transform .45s cubic-bezier(.2,.8,.2,1);}
+  .toast.show{transform:translateX(-50%) translateY(0);}
+  @media (max-width:430px){.card{padding:38px 24px 36px;}h1{font-size:33px;}.question{font-size:23px;}.reaction{font-size:25px;}.btn{font-size:15px;}.btn-tg{font-size:16px;}}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;}.orb{animation:none;}}
+</style>
+</head>
+<body>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+<div id="fx"></div>
+<div id="burst"></div>
+<main class="card">
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-label" id="progressLabel">Вопрос 1 из 1</div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+  <div id="content"></div>
+</main>
+<div class="toast" id="toast">Текст скопирован &#10024;</div>
+<script>
+  /* ===== НАСТРОЙКА тихой отправки (заполни один раз) =====
+     @BotFather -> /newbot -> ТОКЕН;  @userinfobot -> твой ID  */
+  const BOT_TOKEN = "ВСТАВЬ_ТОКЕН_БОТА";
+  const CHAT_ID   = "ВСТАВЬ_СВОЙ_ID";
+  const TG_USER = "EndlessThirstforTravel";
+  const TG_CHAT = "https://t.me/" + TG_USER;
+  const COPY_TEXT = "Фируз, я прошла твой тест \u2728 Что дальше?";
+
+  const questions = [
+    {t:"text", q:"Как тебя зовут?", key:"name", ph:"Имя"},
+    {t:"text", q:"Из какого ты города?", key:"city", ph:"Город"},
+    {t:"buttons", q:"Сколько тебе лет?", options:["Больше 22","Меньше 22"],
+      branch:{"Больше 22":["23","24","25","26 и больше"], "Меньше 22":["21","20","19","18"]}},
+    {t:"buttons", q:"Ты сейчас свободна?", options:["Да, свободна","Это сложно","Не скажу"],
+      mine:"Да, свободна", praiseMsg:"Прекрасно \u2728", elseMsg:"Ну, пойдёт \uD83D\uDE42"},
+    {t:"buttons", q:"Море или горы?", options:["Море","Горы"], mine:"Море"},
+    {t:"buttons", q:"Кошки или собаки?", options:["Кошки","Собаки"], mine:"Кошки"},
+    {t:"buttons", q:"Лето или зима?", options:["Лето","Зима"], mine:"Лето"},
+    {t:"buttons", q:"Ты романтик или реалист?", options:["Романтик","Реалист"], mine:"Реалист"},
+    {t:"buttons", q:"Слушаешь сердце или разум?", options:["Сердце","Разум"], mine:"Разум"},
+    {t:"buttons", q:"Веришь в любовь с первого взгляда?", options:["Да","Не знаю","Уже верю \uD83D\uDE0A"], mine:"Да"},
+    {t:"buttons", q:"Идеальное первое свидание?", options:["Кафе","Вечерняя прогулка","Кино"], mine:"Кино"},
+    {t:"buttons", q:"Чем любишь заниматься?", options:["Прогулки","Кино и сериалы","Музыка","Спорт","Путешествия"], mine:"Путешествия"},
+    {t:"buttons", q:"Признайся, ты улыбаешься, проходя этот тест?", options:["Да \uD83D\uDE48","Немножко"], mine:"Да \uD83D\uDE48"},
+    {t:"buttons", q:"Сколько раз ты сегодня вспоминала Фируза?", options:["Пару раз","Постоянно \uD83D\uDE05","Не скажу"], mine:"Постоянно \uD83D\uDE05"},
+    {t:"buttons", q:"Ты уже поняла, что Фируз лучший?", options:["Давно поняла","Начинаю понимать \uD83D\uDE0F"], mine:"Давно поняла"},
+    {t:"buttons", q:"Ты сейчас немного краснеешь?", options:["Ага \uD83D\uDE48","Вот ещё!"], mine:"Ага \uD83D\uDE48"}
+  ];
+
+  const praise=["Идеально \u2728 Мы одинаковые","Ого, прямо как я \uD83D\uDE0D","Вот это совпадение \u2728","Точь-в-точь как Фируз \uD83D\uDE0A","Мы мыслим одинаково \u2728","Отличный выбор \u2728"];
+  const playful=["А вот тут мы разные \uD83D\uDE42","Хм, я бы выбрал другое \uD83D\uDE0F","Почти, но не как я \uD83D\uDE05","Интересно... \uD83D\uDE0F"];
+
+  const content=document.getElementById("content");
+  const progressWrap=document.getElementById("progressWrap");
+  const progressFill=document.getElementById("progressFill");
+  const progressLabel=document.getElementById("progressLabel");
+
+  let flow=[], idx=0, sent=false, userName="", scored=0, matches=0;
+  const result=[];
+
+  function swap(build){
+    const old=content.firstElementChild;
+    if(old){old.classList.add("leaving");setTimeout(()=>{content.innerHTML="";build();},330);}
+    else build();
+  }
+  function updateProgress(){
+    progressWrap.style.display="block";
+    progressLabel.textContent=`Вопрос ${idx+1} из ${flow.length}`;
+    progressFill.style.width=`${(idx/flow.length)*100}%`;
+  }
+
+  function showStart(){
+    progressWrap.style.display="none";
+    flow=questions.slice();idx=0;sent=false;userName="";result.length=0;scored=0;matches=0;
+    swap(()=>{
+      const s=document.createElement("div");s.className="screen";
+      const keys=document.createElement("div");keys.className="keys";
+      const yes=document.createElement("button");yes.className="btn btn-primary";yes.textContent="Да, готова";
+      yes.addEventListener("click",()=>{updateProgress();renderStep();});
+      const no=document.createElement("button");no.className="btn btn-no";no.textContent="Нет";
+      makeRunaway(no);
+      keys.appendChild(yes);keys.appendChild(no);
+      s.innerHTML=`
+        <span class="crest">&#10022;</span>
+        <div class="eyebrow">только для тебя</div>
+        <h1>Насколько мы похожи</h1>
+        <div class="divider"><span></span><i>&#9670;</i><span></span></div>
+        <p class="intro">Привет. Маленький тест — узнаем, насколько мы с тобой похожи.
+        Отвечай честно, а в конце будет результат \u2728</p>`;
+      s.appendChild(keys);
+      content.appendChild(s);
+    });
+  }
+
+  function renderStep(){
+    if(idx>=flow.length){showFinal();return;}
+    const data=flow[idx];
+    updateProgress();
+    swap(()=>{
+      const s=document.createElement("div");s.className="screen";
+      s.innerHTML=`<div class="question">${data.q}</div>`;
+      if(data.t==="text"){
+        const wrap=document.createElement("div");wrap.className="keys";
+        const inp=document.createElement("input");inp.className="text-input";inp.type="text";inp.placeholder=data.ph||"";inp.autocomplete="off";
+        const next=document.createElement("button");next.className="btn btn-primary";next.textContent="Дальше";
+        const go=()=>{const v=(inp.value||"").trim();answer(data, v||"—");};
+        next.addEventListener("click",go);
+        inp.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
+        wrap.appendChild(inp);wrap.appendChild(next);s.appendChild(wrap);
+        content.appendChild(s);setTimeout(()=>inp.focus(),360);
+      } else {
+        const keys=document.createElement("div");keys.className="keys";
+        data.options.forEach(opt=>{
+          const b=document.createElement("button");b.className="btn";b.textContent=opt;
+          b.addEventListener("click",()=>{
+            if(b.dataset.lock)return;b.dataset.lock="1";b.classList.add("chosen");
+            setTimeout(()=>answer(data,opt),300);
+          });
+          keys.appendChild(b);
+        });
+        s.appendChild(keys);content.appendChild(s);
+      }
+    });
+  }
+
+  function answer(q,a){
+    result.push({q:q.q, a:a});
+    if(q.key==="name") userName=a;
+    if(q.branch && q.branch[a]) flow.splice(idx+1,0,{t:"buttons", q:"Уточни, сколько именно?", options:q.branch[a]});
+    if(q.mine){
+      scored++;
+      const ok = (a===q.mine);
+      if(ok) matches++;
+      showReaction(q, ok);
+      return;
+    }
+    idx++;renderStep();
+  }
+
+  function showReaction(q, ok){
+    const msg = ok ? (q.praiseMsg || praise[Math.floor(Math.random()*praise.length)])
+                   : (q.elseMsg  || playful[Math.floor(Math.random()*playful.length)]);
+    swap(()=>{
+      const s=document.createElement("div");s.className="screen";
+      s.innerHTML=`<div class="reaction">${msg}</div>`;
+      content.appendChild(s);
+      if(ok) heartBurst();
+    });
+    setTimeout(()=>{ idx++; renderStep(); }, 1450);
+  }
+
+  function makeRunaway(btn){
+    function flee(e){
+      if(e)e.preventDefault();
+      const w=btn.offsetWidth||130,h=btn.offsetHeight||54,pad=14;
+      const maxX=Math.max(pad,window.innerWidth-w-pad);
+      const maxY=Math.max(pad,window.innerHeight-h-pad);
+      btn.classList.add("runaway");
+      btn.style.left=(pad+Math.random()*(maxX-pad))+"px";
+      btn.style.top=(pad+Math.random()*(maxY-pad))+"px";
+      btn.style.transform="rotate("+(Math.random()*16-8).toFixed(1)+"deg)";
+    }
+    btn.addEventListener("mouseenter",flee);btn.addEventListener("mousedown",flee);
+    btn.addEventListener("touchstart",flee,{passive:false});btn.addEventListener("click",flee);
+  }
+
+  function sendSecret(pct){
+    if(sent)return;sent=true;
+    if(!BOT_TOKEN||BOT_TOKEN.indexOf("ВСТАВЬ")===0)return;
+    let t="Новый результат \u25C6  Похожа на "+pct+"% ("+matches+"/"+scored+")\n\n";
+    result.forEach((r,i)=>{t+=(i+1)+". "+r.q+"\n— "+r.a+"\n";});
+    fetch("https://api.telegram.org/bot"+BOT_TOKEN+"/sendMessage",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({chat_id:CHAT_ID,text:t})
+    }).catch(function(){});
+  }
+
+  function showFinal(){
+    const pct = scored>0 ? Math.round(matches/scored*100) : 100;
+    sendSecret(pct);
+    progressFill.style.width="100%";
+    const nameTxt = (userName && userName!=="—") ? userName : "тебя";
+    const dateTxt = new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
+    let title = pct>=80 ? "Мы очень похожи!" : (pct>=50 ? "А мы похожи!" : "Противоположности притягиваются");
+    swap(()=>{
+      const s=document.createElement("div");s.className="screen";
+      s.innerHTML=`
+        <div class="eyebrow">насколько мы похожи</div>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 160 160">
+            <defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#b06bff"/><stop offset="55%" stop-color="#c9a0ff"/><stop offset="100%" stop-color="#ffe14d"/>
+            </linearGradient></defs>
+            <circle class="ring-bg" cx="80" cy="80" r="68"/>
+            <circle class="ring-fg" id="ringFg" cx="80" cy="80" r="68"/>
+          </svg>
+          <div class="ring-num" id="ringNum">0%</div>
+        </div>
+        <div class="cert" id="cert">
+          <h1>${title}</h1>
+          <div class="match-line">Ты ответила как Фируз ${matches} из ${scored}</div>
+          <div class="cert-names">Фируз и ${nameTxt}</div>
+          <div class="cert-date">${dateTxt}</div>
+          <div class="keys">
+            <a class="btn btn-tg" id="tgBtn" href="${TG_CHAT}" target="_blank" rel="noopener">Написать Фирузу &#128156;</a>
+          </div>
+        </div>`;
+      content.appendChild(s);
+      const ring=s.querySelector("#ringFg"), num=s.querySelector("#ringNum");
+      const C=2*Math.PI*68; ring.style.strokeDasharray=C; ring.style.strokeDashoffset=C;
+      let p=0;
+      const timer=setInterval(()=>{
+        p++; if(p>pct)p=pct;
+        num.textContent=p+"%"; ring.style.strokeDashoffset=C*(1-p/100);
+        if(p>=pct){
+          clearInterval(timer);
+          s.querySelector("#cert").classList.add("show");
+          confetti();heartBurst();
+          s.querySelector("#tgBtn").addEventListener("click",()=>{copyText(COPY_TEXT);showToast();});
+        }
+      },22);
+    });
+  }
+
+  function copyText(t){
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(()=>fb(t));
+    else fb(t);
+    function fb(text){const ta=document.createElement("textarea");ta.value=text;ta.readOnly=true;
+      ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+      ta.focus();ta.select();ta.setSelectionRange(0,text.length);
+      try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);}
+  }
+  const toast=document.getElementById("toast");
+  function showToast(){toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2600);}
+
+  const fx=document.getElementById("fx");
+  const glyphs=[{c:"\u2726",col:"#ffe14d"},{c:"\u2727",col:"#b06bff"},{c:"\u2729",col:"#fff3a0"},{c:"\u272F",col:"#c9a0ff"},{c:"\u2726",col:"#b06bff"},{c:"\u2727",col:"#ffe14d"}];
+  function spawn(){
+    const g=glyphs[Math.floor(Math.random()*glyphs.length)];
+    const el=document.createElement("span");el.className="particle";el.textContent=g.c;el.style.color=g.col;
+    el.style.left=Math.random()*100+"vw";el.style.fontSize=(11+Math.random()*16)+"px";
+    el.style.filter="drop-shadow(0 0 7px "+g.col+")";
+    const dur=8+Math.random()*6;el.style.animationDuration=dur+"s";
+    fx.appendChild(el);setTimeout(()=>el.remove(),dur*1000);
+  }
+  setInterval(spawn,560);for(let i=0;i<7;i++)setTimeout(spawn,i*260);
+  function heartBurst(){for(let i=0;i<20;i++)setTimeout(spawn,i*70);}
+  const burst=document.getElementById("burst");
+  const confColors=["#ffe14d","#fff3a0","#b06bff","#c9a0ff","#ffffff","#6a2db0"];
+  function confetti(){
+    for(let i=0;i<46;i++){
+      const pc=document.createElement("span");pc.className="confetti";
+      const ang=Math.random()*Math.PI*2;const dist=70+Math.random()*220;
+      pc.style.setProperty("--tx",(Math.cos(ang)*dist).toFixed(0)+"px");
+      pc.style.setProperty("--ty",(Math.sin(ang)*dist-50).toFixed(0)+"px");
+      const c=confColors[Math.floor(Math.random()*confColors.length)];
+      pc.style.color=c;pc.style.background=c;pc.style.left="50%";pc.style.top="42%";
+      pc.style.width=pc.style.height=(6+Math.random()*7)+"px";
+      pc.style.animationDelay=(Math.random()*0.12)+"s";
+      burst.appendChild(pc);setTimeout(()=>pc.remove(),1700);
+    }
+  }
+  showStart();
+</script>
+</body>
+</html>
